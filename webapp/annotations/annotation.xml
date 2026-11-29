@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Local annotations of the approver app.
-  Default filter of the list: Status = Submitted (S) or Reversal Requested (Q),
-  the two statuses waiting for the approver. Used by the list report through
+  Default filter of the list: Status = Submitted (S), waiting for the approver.
+  (Reversal Requested (Q) taken out while the reversal buttons are hidden.) Used by the list report through
   "defaultTemplateAnnotationPath" in manifest.json. Users can still change
   the filter or save their own variant.
 -->
@@ -35,11 +35,6 @@
 														<PropertyValue Property="Sign" EnumMember="UI.SelectionRangeSignType/I"/>
 														<PropertyValue Property="Option" EnumMember="UI.SelectionRangeOptionType/EQ"/>
 														<PropertyValue Property="Low" String="S"/>
-													</Record>
-													<Record Type="UI.SelectionRangeType">
-														<PropertyValue Property="Sign" EnumMember="UI.SelectionRangeSignType/I"/>
-														<PropertyValue Property="Option" EnumMember="UI.SelectionRangeOptionType/EQ"/>
-														<PropertyValue Property="Low" String="Q"/>
 													</Record>
 												</Collection>
 											</PropertyValue>
