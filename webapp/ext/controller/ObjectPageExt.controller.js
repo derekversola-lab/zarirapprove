@@ -63,6 +63,11 @@ sap.ui.define([
 	function applyWithholdingTaxVisibility() {
 		try {
 			Element.registry.filter(isWithholdingTaxPart).forEach(function (oControl) {
+				// Gap above the "Withholding Tax" heading (separates it from Tax per Line)
+				if (oControl.isA && oControl.isA("sap.m.Title") && oControl.addStyleClass &&
+						!oControl.hasStyleClass("sapUiLargeMarginTop")) {
+					oControl.addStyleClass("sapUiLargeMarginTop");
+				}
 				// Fiori elements may set its own "visible" binding: replace it once
 				if (!oControl._zarirWhtBound) {
 					oControl._zarirWhtBound = true;
