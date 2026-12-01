@@ -121,14 +121,16 @@ sap.ui.define([
 					var fnSetEnabled = oButton.setEnabled;
 					oButton.setEnabled = function (bEnabled) {
 						var oCtx = this.getBindingContext();
-						return fnSetEnabled.call(this, !!bEnabled && !isPostedContext(oCtx));
+						// Our rule only: enabled unless posted (Fiori elements' own value,
+						// which can be "false" for no reason we need, is ignored)
+						return fnSetEnabled.call(this, !isPostedContext(oCtx));
 					};
 					// ...also when "enabled" is set through setProperty directly
 					var fnSetProperty = oButton.setProperty;
 					oButton.setProperty = function (sName, vValue) {
 						if (sName === "enabled") {
 							var oCtx = this.getBindingContext();
-							arguments[1] = !!vValue && !isPostedContext(oCtx);
+							arguments[1] = !isPostedContext(oCtx);
 						}
 						return fnSetProperty.apply(this, arguments);
 					};
